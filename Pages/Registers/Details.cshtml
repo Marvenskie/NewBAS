@@ -1,0 +1,73 @@
+﻿@page
+@model NewBAS.Pages.Registers.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container mt-5">
+    <div class="mb-4">
+        <h1 class="fw-bold" style="color: #000000;">User Profile</h1>
+        <p class="text-muted">Detailed account information for <strong>@Model.Register.UserName</strong></p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark py-3">
+                    <h5 class="mb-0 text-white"><i class="bi bi-person-badge me-2"></i> Account Overview</h5>
+                </div>
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="row mb-4">
+                        <div class="col-sm-4 fw-bold text-muted text-uppercase small">Full Name</div>
+                        <div class="col-sm-8">
+                            <span class="fs-4 fw-bold text-dark">@Model.Register.FirstName @Model.Register.LastName</span>
+                        </div>
+                    </div>
+                    <hr class="opacity-50" />
+
+                    <div class="row mb-4">
+                        <div class="col-sm-4 fw-bold text-muted text-uppercase small">Username & Email</div>
+                        <div class="col-sm-8">
+                            <div class="text-dark fw-bold">@@@Model.Register.UserName</div>
+                            <div class="text-primary">@Html.DisplayFor(model => model.Register.Email)</div>
+                        </div>
+                    </div>
+                    <hr class="opacity-50" />
+
+                    <div class="row mb-2">
+                        <div class="col-sm-4 fw-bold text-muted text-uppercase small">Security Credentials</div>
+                        <div class="col-sm-8">
+                            <div class="mb-2">
+                                <small class="d-block text-muted italic">Password:</small>
+                                <code class="fs-5 fw-bold text-dark" style="font-family: monospace; letter-spacing: 1px;">
+                                    @Model.Register.Password
+                                </code>
+                            </div>
+                            <div>
+                                <small class="d-block text-muted italic">Confirmed Password:</small>
+                                <code class="fs-5 fw-bold text-dark" style="font-family: monospace; letter-spacing: 1px;">
+                                    @Model.Register.ConfirmPassword
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light border-0 py-4 pt-0">
+                    <div class="d-flex justify-content-end gap-2 px-3">
+                        <a asp-page="./Index" class="btn btn-lg btn-outline-dark px-4">
+                            Back to List
+                        </a>
+                        <a asp-page="./Edit" asp-route-id="@Model.Register.RegistrationID"
+                           class="btn btn-lg text-white px-5 shadow-sm"
+                           style="background-color: #fd7e14; border-color: #fd7e14;">
+                            <i class="bi bi-pencil-square"></i> Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

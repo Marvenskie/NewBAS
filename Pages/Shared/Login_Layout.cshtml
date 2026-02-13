@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Library Management</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .login-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+        .brand-panel {
+            flex: 0 0 55%;
+            background: linear-gradient(145deg, #ffb347, #f39c12);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 12%;
+            position: relative;
+            color: white;
+        }
+
+
+        .square-deco {
+            position: absolute;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            transform: rotate(45deg);
+        }
+
+        .sq-1 {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            right: 10%;
+        }
+
+        .sq-2 {
+            width: 80px;
+            height: 80px;
+            bottom: 15%;
+            left: 5%;
+        }
+
+
+        .feature-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            z-index: 2;
+        }
+
+
+            .feature-row img {
+                width: 180px;
+                height: 180px;
+                object-fit: cover;
+                border-radius: 8px;
+                box-shadow: 15px 15px 30px rgba(0,0,0,0.25);
+                margin-right: 30px;
+            }
+
+
+        .row-2 {
+            margin-left: 80px;
+        }
+
+        .row-3 {
+            margin-left: 160px;
+        }
+
+
+        .feature-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .feature-text p {
+            font-size: 1.1rem;
+            margin: 0;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .form-panel {
+            flex: 1;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @@media (max-width: 1200px) {
+            .brand-panel {
+                flex: 0 0 50%;
+                padding-left: 5%;
+            }
+
+            .feature-row img {
+                width: 140px;
+                height: 140px;
+            }
+        }
+
+        @@media (max-width: 992px) {
+            .brand-panel {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="brand-panel">
+            <div class="square-deco sq-1"></div>
+            <div class="square-deco sq-2"></div>
+
+            <div class="feature-row row-1">
+                <img src="~/css/images/book1.jpg" alt="Organize" />
+                <div class="feature-text">
+                    <h2>Organize</h2>
+                    <p>SO YOU CAN FIND IT</p>
+                </div>
+            </div>
+            <div class="feature-row row-2">
+                <img src="~/css/images/book2.jpg" alt="Books" />
+                <div class="feature-text">
+                    <h2>Books</h2>
+                    <p>ALREADY CATEGORIZED</p>
+                </div>
+            </div>
+            <div class="feature-row row-3">
+                <img src="/css/images/book3.jpg" alt="Easily" />
+                <div class="feature-text">
+                    <h2>Easily</h2>
+                    <p>MAINTAIN BOOKS</p>
+                </div>
+            </div>
+        </div>
+        <div class="form-panel">
+            @RenderBody()
+        </div>
+    </div>
+
+</body>
+</html>

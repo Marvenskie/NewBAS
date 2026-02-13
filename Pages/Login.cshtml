@@ -1,0 +1,39 @@
+﻿@page "/"
+@model NewBAS.Pages.LoginModel
+@{
+
+    Layout = "~/Pages/Shared/Login_Layout.cshtml";
+}
+
+
+<div class="card shadow-sm border-0 p-4" style="width: 100%; max-width: 400px; border-radius: 15px; margin: auto;">
+    <div class="card-body">
+        <h3 class="text-center fw-bold mb-4">Welcome Back</h3>
+
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="login.Username" class="form-label small fw-bold text-muted">Username</label>
+                <input type="text" asp-for="login.Username" class="form-control form-control-lg" placeholder="Username" style="background-color: #fcfcfc;" />
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="login.Password" class="form-label small fw-bold text-muted">Password</label>
+                <input type="password" asp-for="login.Password" class="form-control form-control-lg" placeholder="Password" style="background-color: #fcfcfc;" />
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-warning btn-lg text-white fw-bold" style="background-color: #f39c12; border: none;">Login</button>
+            </div>
+
+            <div class="mt-4 text-center">
+                <a href="#" class="text-decoration-none small text-muted">Forgot your password?</a>
+
+                <div class="my-2 small text-muted">or</div>
+
+                <div>
+                    <a class="text-decoration-none text-dark fw-bold" asp-area="" asp-page="/Registers/Index">Register</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,259 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+body {
+    background-color: white;
+}
+
+header {
+    border-color: transparent;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+.nav-item {
+    font-family: Arial;
+    font-weight: bold;
+    font-size: 18px;
+    margin-right: 50px;
+    color: white;
+}
+
+.logo {
+    margin-right: 50px;
+}
+
+.search-form {
+    align-items: center;
+    margin-left: auto;
+}
+
+.search-bar {
+    font-family: Arial;
+    font-size: 14px;
+    border-radius: 8px;
+    border-color: transparent;
+}
+
+.btn-search {
+    background-color: #ff6a00
+}
+
+.wowot {
+    width: 400px;
+    height: 200px;
+}
+
+.head1 {
+}
+
+.lbms-info-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: var(--main-background);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.hihi {
+    background-color: black;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 1000px;
+    height: 500px;
+}
+
+
+
+:root {
+    --footer-bg: #000000;
+    --footer-text-color: #ffffff;
+    --footer-link-color: #ffffff;
+    --link-hover-color: #90b885;
+    --input-bg: orange;
+    --grid-border: 1px solid rgb(255, 255, 255);
+}
+
+.site-footer {
+    background-color: var(--footer-bg);
+    color: var(--footer-text-color);
+    padding: 60px 0;
+    font-size: 0.9rem;
+}
+
+.footer-container {
+    padding: 0 40px;
+}
+
+.footer-content-row {
+    border-top: var(--grid-border);
+    border-left: var(--grid-border);
+}
+
+.footer-column {
+    padding: 30px;
+    border-right: var(--grid-border);
+    border-bottom: var(--grid-border);
+}
+
+.footer-brand-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--footer-text-color);
+    margin-bottom: 10px;
+}
+
+.footer-brand-description {
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+    max-width: 300px;
+}
+
+.footer-navigation {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-links-group {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 30px;
+}
+
+    .footer-links-group li {
+        margin-bottom: 5px;
+    }
+
+    .footer-links-group a {
+        color: var(--footer-link-color);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+        .footer-links-group a:hover {
+            color: var(--link-hover-color);
+        }
+
+.footer-legal-links {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: var(--grid-border);
+}
+
+.newsletter-heading {
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--footer-text-color);
+    margin-bottom: 20px;
+}
+
+.mailing-list-text {
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.email-form {
+    display: flex;
+    position: relative;
+    max-width: 350px;
+    height: 40px;
+    margin-bottom: 10px;
+    background-color: var(--input-bg);
+}
+
+    .email-form input {
+        flex-grow: 1;
+        border: none;
+        padding: 0 15px;
+        background-color: transparent;
+        color: var(--footer-text-color);
+    }
+
+        .email-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+.submit-arrow-btn {
+    width: 40px;
+    background-color: transparent;
+    border: none;
+    color: var(--footer-text-color);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.privacy-checkbox label {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    margin-left: 5px;
+    margin-bottom: 50px;
+}
+
+.social-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: auto;
+    border-top: var(--grid-border);
+    border-bottom: var(--grid-border);
+    border-right: var(--grid-border);
+    border-left: var(--grid-border);
+}
+
+.social-link {
+    color: var(--footer-link-color);
+    text-decoration: none;
+    font-weight: 500;
+    text-align: center;
+    padding: 15px 0;
+    border-right: var(--grid-border);
+    transition: background-color 0.2s;
+}
+
+    .social-link:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+.footer-column h2, .footer-column h4 {
+    color: white !important; /* Makes titles stand out on black */
+}
+
+.footer-links-group li a, .social-link {
+    color: #fd7e14; /* Your theme's Orange */
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+    .footer-links-group li a:hover, .social-link:hover {
+        color: white; /* Switches to white on hover */
+    }
+
+.submit-arrow-btn {
+    background-color: #fd7e14;
+    border: none;
+    color: white;
+    padding: 5px 15px;
+}

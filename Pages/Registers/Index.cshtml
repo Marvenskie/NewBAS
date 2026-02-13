@@ -1,0 +1,75 @@
+﻿@page
+@model NewBAS.Pages.Registers.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="display-5 fw-bold" style="color: #000000;">User Registry</h1>
+            <p class="text-muted">Manage system access and library member profiles.</p>
+        </div>
+        <a asp-page="Create" class="btn btn-lg shadow-sm text-white px-4"
+           style="background-color: #fd7e14; border-color: #fd7e14;">
+            <i class="bi bi-person-plus-fill me-2"></i> Add New User
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th class="ps-4">Full Name</th>
+                            <th>@Html.DisplayNameFor(model => model.Register[0].UserName)</th>
+                            <th>@Html.DisplayNameFor(model => model.Register[0].Email)</th>
+                            <th>Credentials</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Register)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    <div class="fw-bold text-dark">@item.FirstName @item.LastName</div>
+                                </td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">@@@item.UserName</span>
+                                </td>
+                                <td>
+                                    <a href="mailto:@item.Email" class="text-decoration-none text-primary">@item.Email</a>
+                                </td>
+                                <td>
+                                    <small class="d-block text-muted" style="font-size: 0.75rem;">PWD / CONFIRM</small>
+                                    <code class="text-dark fw-bold" style="font-family: monospace;">@item.Password</code>
+                                    <span class="text-muted mx-1">|</span>
+                                    <code class="text-muted" style="font-family: monospace;">@item.ConfirmPassword</code>
+                                </td>
+                                <td class="text-center px-4">
+                                    <div class="btn-group btn-group-sm">
+                                        <a asp-page="./Edit" asp-route-id="@item.RegistrationID"
+                                           class="btn btn-outline-dark" title="Edit User">
+                                            <i class="bi bi-pencil text-primary">Edit</i>
+                                        </a>
+                                        <a asp-page="./Details" asp-route-id="@item.RegistrationID"
+                                           class="btn btn-outline-dark" title="View Details">
+                                            <i class="bi bi-eye text-dark">Details</i>
+                                        </a>
+                                        <a asp-page="./Delete" asp-route-id="@item.RegistrationID"
+                                           class="btn btn-outline-dark" title="Delete User">
+                                            <i class="bi bi-trash text-danger">Delete</i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+﻿@page
+@model NewBAS.Pages.Registers.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+
+
+<div class="container mt-5">
+    <div class="mb-4">
+        <h1 class="fw-bold" style="color: #000000;">Edit User Profile</h1>
+        <p class="text-muted">Modify the details for <strong>@Model.Register.UserName</strong></p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-10 col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark py-3">
+                    <h5 class="mb-0 text-white"><i class="bi bi-pencil-square me-2"></i> Update Information</h5>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        <input type="hidden" asp-for="Register.RegistrationID" />
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Register.FirstName" class="form-label fw-bold text-dark"></label>
+                                <input asp-for="Register.FirstName" class="form-control form-control-lg" />
+                                <span asp-validation-for="Register.FirstName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Register.LastName" class="form-label fw-bold text-dark"></label>
+                                <input asp-for="Register.LastName" class="form-control form-control-lg" />
+                                <span asp-validation-for="Register.LastName" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Register.UserName" class="form-label fw-bold text-dark"></label>
+                                <input asp-for="Register.UserName" class="form-control form-control-lg" />
+                                <span asp-validation-for="Register.UserName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Register.Email" class="form-label fw-bold text-dark"></label>
+                                <input asp-for="Register.Email" class="form-control form-control-lg" type="email" />
+                                <span asp-validation-for="Register.Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Register.Password" class="form-label fw-bold text-dark"></label>
+                                <input asp-for="Register.Password" type="text" class="form-control form-control-lg fw-bold" style="font-family: monospace;" />
+                                <span asp-validation-for="Register.Password" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label asp-for="Register.ConfirmPassword" class="form-label fw-bold text-dark"></label>
+                                <input asp-for="Register.ConfirmPassword" type="text" class="form-control form-control-lg fw-bold" style="font-family: monospace;" />
+                                <span asp-validation-for="Register.ConfirmPassword" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg text-white shadow-sm" 
+                                    style="background-color: #fd7e14; border-color: #fd7e14;">
+                                Save Changes
+                            </button>
+                            <a asp-page="./Index" class="btn btn-link text-muted text-decoration-none">
+                                Cancel and Go Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

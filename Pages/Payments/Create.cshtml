@@ -1,0 +1,91 @@
+﻿@page
+@model NewBAS.Pages.Payments.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<div class="container mt-5">
+    <div class="mb-4">
+        <h1 class="fw-bold" style="color: #000000;">Register New Payment</h1>
+        <p class="text-muted">Enter the transaction details below to update the ledger.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark py-3">
+                    <h5 class="mb-0 text-white"><i class="bi bi-credit-card-2-front me-2"></i> Payment Details</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Payment.PaymentID" class="form-label fw-bold text-dark"></label>
+                                <input asp-for="Payment.PaymentID" class="form-control" placeholder="ID Number" />
+                                <span asp-validation-for="Payment.PaymentID" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Payment.Amount" class="form-label fw-bold text-dark"></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0">-</span>
+                                    <input asp-for="Payment.Amount" class="form-control border-start-0 ps-0" placeholder="0.00" />
+                                </div>
+                                <span asp-validation-for="Payment.Amount" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Payment.Status" class="form-label fw-bold text-dark"></label>
+                                <input asp-for="Payment.Status" class="form-control" placeholder="e.g. Completed" />
+                                <span asp-validation-for="Payment.Status" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Payment.Currency" class="form-label fw-bold text-dark"></label>
+                                <input asp-for="Payment.Currency" class="form-control" placeholder="PHP" />
+                                <span asp-validation-for="Payment.Currency" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Payment.PaymentDate" class="form-label fw-bold text-dark"></label>
+                            <input asp-for="Payment.PaymentDate" class="form-control" type="date" />
+                            <span asp-validation-for="Payment.PaymentDate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Payment.PaymentMethod" class="form-label fw-bold text-dark"></label>
+                            <select asp-for="Payment.PaymentMethod" class="form-select">
+                                <option value="">-- Select Method --</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Credit Card">Credit Card</option>
+                                <option value="Gcash">Gcash</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                            </select>
+                            <span asp-validation-for="Payment.PaymentMethod" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg text-white shadow-sm"
+                                    style="background-color: #fd7e14; border-color: #fd7e14;">
+                                <i class="bi bi-check-circle"></i> Complete Registration
+                            </button>
+                            <a asp-page="Index" class="btn btn-link text-muted text-decoration-none">
+                                Cancel and Go Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

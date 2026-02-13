@@ -1,0 +1,77 @@
+﻿@page
+@model NewBAS.Pages.Payments.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="container mt-5">
+    <div class="mb-4">
+        <h1 class="fw-bold" style="color: #000000;">Transaction Receipt</h1>
+        <p class="text-muted">Detailed breakdown of Payment ID: <strong>@Model.Payment.PaymentID</strong></p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8 col-lg-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 text-white">Payment Summary</h5>
+                    <span class="badge rounded-pill bg-light text-dark">@Model.Payment.Status</span>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="text-center py-4 mb-4 bg-light rounded shadow-sm">
+                        <p class="text-muted mb-1 text-uppercase small fw-bold">Total Amount</p>
+                        <h2 class="display-4 fw-bold text-dark">
+                            <span class="fs-3 text-muted">@Model.Payment.Currency</span> @Model.Payment.Amount
+                        </h2>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-muted text-uppercase small">Payment Date</div>
+                        <div class="col-sm-8 text-dark fw-medium">
+                            <i class="bi bi-calendar3 me-2 text-muted"></i>
+                            @Html.DisplayFor(model => model.Payment.PaymentDate)
+                        </div>
+                    </div>
+                    <hr class="opacity-50" />
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-muted text-uppercase small">Method</div>
+                        <div class="col-sm-8 text-dark">
+                            <i class="bi bi-wallet2 me-2 text-muted"></i>
+                            @Html.DisplayFor(model => model.Payment.PaymentMethod)
+                        </div>
+                    </div>
+                    <hr class="opacity-50" />
+
+                    <div class="row mb-3">
+                        <div class="col-sm-4 fw-bold text-muted text-uppercase small">Status</div>
+                        <div class="col-sm-8">
+                            <span class="fw-bold text-dark">@Html.DisplayFor(model => model.Payment.Status)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-white border-0 py-4 pt-0">
+                    <div class="d-flex gap-2">
+                        <a asp-page="./Edit" asp-route-id="@Model.Payment.PaymentID"
+                           class="btn btn-lg text-white flex-grow-1 shadow-sm"
+                           style="background-color: #fd7e14; border-color: #fd7e14;">
+                            <i class="bi bi-pencil-square"></i> Edit Transaction
+                        </a>
+                        <a asp-page="./Index" class="btn btn-lg btn-outline-dark flex-grow-1">
+                            Back to List
+                        </a>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <a href="javascript:window.print()" class="text-decoration-none text-muted small">
+                            <i class="bi bi-printer"></i> Print this receipt
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
